@@ -1,11 +1,26 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#ffe4ea">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Адвент-календарь Дианы</title>
+<meta name="description" content="Каждый день с 15 декабря — новая записка о бережном отношении к еде и телу. И два бонуса в конце.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="canonical" href="https://dia-polkovnikova.github.io/advent-diana/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://dia-polkovnikova.github.io/advent-diana/">
+<meta property="og:title" content="15 записок заботы · Адвент-календарь Дианы">
+<meta property="og:description" content="Каждый день с 15 декабря — новая записка о бережном отношении к еде и телу. И два бонуса в конце.">
+<meta property="og:image" content="https://dia-polkovnikova.github.io/advent-diana/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Мультяшная Диана и фиолетовый бульдог у открытого холодильника с записками">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Новогодний адвент-календарь психолога по расстройствам пищевого поведения на 15 дней с 15 по 29 декабря и два бонуса 30 и 31 декабря, в виде кухни с открытым холодильником. Каждый день под магнитом на дверце открывается записка с заданием о бережном отношении к еде и телу, в конце — подарок со скидкой на уроки. Мультяшная героиня и фиолетовый французский бульдог, мятный холодильник, розовая кухня, бегущая лента с фразами поддержки.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,300&display=swap" rel="stylesheet">
@@ -30,8 +45,12 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 </head>
 <body>
 <style>
-#pre{position:fixed;inset:0;z-index:80;background:#bfe6d6;color:#161616;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+html.loading,html.loading body{background:#bfe6d6}html.loading,html.lock{overflow:hidden}
+html.loading header,html.loading main,html.loading footer,html.loading #snow{visibility:hidden}
+#pre{position:fixed;left:0;right:0;top:-160px;bottom:-160px;z-index:80;background:#bfe6d6;color:#161616;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
 #pre.hide{opacity:0;visibility:hidden}
+#pre .in{opacity:0;transition:opacity .35s}#pre.on .in{opacity:1}
+#preNum{display:inline-block;width:2em;text-align:right;font-variant-numeric:tabular-nums}
 #pre .in{display:grid;justify-items:center;gap:14px;text-align:center}
 #pre .mags{display:flex;gap:10px}#pre .mags i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);transform:scale(0);transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
 #pre .mags i.on{transform:scale(1)}
@@ -40,18 +59,19 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 <div id="pre" role="status" aria-live="polite" style="--trk:rgba(0,0,0,.1);--fil:#7b5cd6;--bub:#ffe27a;--bubt:#161616"><div class="in"><style>
 .dl{position:relative;width:min(440px,84vw);margin:8px auto 6px;padding-top:146px}
 .dl-track{position:relative;height:12px;border-radius:12px;background:var(--trk)}
-.dl-track>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:var(--fil);transition:width .12s linear}
-.dl-dog{position:absolute;bottom:6px;left:0;width:0;transition:left .12s linear}
-.dl-dog img{position:absolute;bottom:0;left:-30px;width:60px;height:auto;animation:walk .32s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes walk{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
-.dl-say{position:absolute;bottom:112px;left:0;transform:translateX(calc(var(--p,0)*-1%));white-space:nowrap;background:var(--bub);color:var(--bubt);font:800 13px/1.2 Montserrat,sans-serif;padding:7px 12px;border-radius:14px;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
-.dl-say::after{content:"";position:absolute;left:calc(var(--p,0)*1%);bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bub)}
-.dl-say.pp{animation:sayp .4s cubic-bezier(.2,.9,.3,1.5)}
-@keyframes sayp{from{opacity:0;scale:.5}}
+.dl-fill{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.dl-fill i{position:absolute;inset:0;border-radius:inherit;background:var(--fil);transform:translateX(-100%);will-change:transform}
+.dl-dog{position:absolute;bottom:6px;left:0;width:100%;will-change:transform}
+.dl-dog img{position:absolute;bottom:0;left:-30px;width:60px;height:auto;animation:walk .42s ease-in-out infinite alternate;transform-origin:50% 100%;will-change:transform}
+@keyframes walk{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+.dl-say{position:absolute;bottom:112px;left:0;display:grid;white-space:nowrap;text-align:center;background:var(--bub);color:var(--bubt);font:800 13px/1.2 Montserrat,sans-serif;padding:8px 14px;border-radius:14px;box-shadow:0 8px 16px -8px rgba(0,0,0,.4);will-change:transform}
+.dl-say span{grid-area:1/1;opacity:0;transition:opacity .25s}.dl-say span.on{opacity:1;transition-delay:.15s}
+.dl-say i{position:absolute;left:0;bottom:-6px;width:100%;height:6px;will-change:transform}
+.dl-say i::after{content:"";position:absolute;left:-6px;top:0;border:6px solid transparent;border-bottom:0;border-top-color:var(--bub)}
 .dl-paws{position:absolute;left:0;right:0;top:-2px;height:16px;display:flex;justify-content:space-around;pointer-events:none;opacity:.35}
 @media(max-width:420px){.dl-say{font-size:12px}}
 </style>
-<div class="dl" aria-hidden="true"><div class="dl-track"><i id="pFill"></i><div class="dl-dog" id="pDogW"><div class="dl-say" id="pSay">Гав! Собираю подарки…</div><img src="img/dog.webp" alt=""></div></div></div>
+<div class="dl" aria-hidden="true"><div class="dl-track"><div class="dl-fill"><i id="pFill"></i></div><div class="dl-dog" id="pDogW"><div class="dl-say" id="pSay"><i id="pTip"></i></div><img src="img/dog.webp" alt=""></div></div></div>
 <b>Вешаем записки</b><small><span id="preNum">0</span>%</small></div></div>
 <canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3"></canvas>
 
@@ -77,7 +97,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 .spark{animation:spk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes spk{0%,100%{transform:scale(.4);opacity:0}50%{transform:scale(1);opacity:1}}
 .go .stand{animation:rise .9s cubic-bezier(.2,.9,.3,1.15) .5s both}@keyframes rise{from{opacity:0;transform:translateY(40px)}}
-.dog-say{position:absolute;left:46%;top:36%;z-index:3;background:var(--yel);color:#161616;font-weight:800;font-size:max(10px,2.4cqi);padding:.45em .8em;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
+.dog-say{position:absolute;left:46%;top:25%;border-radius:10px;line-height:1.2;text-align:center;z-index:3;background:var(--yel);color:#161616;font-weight:800;font-size:max(10px,2.4cqi);padding:.45em .8em;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
 .go .dog-say{animation:pop 2.5s ease 1.6s both}@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-4deg)}12%{opacity:1;transform:scale(1.08) rotate(-4deg)}20%{transform:scale(1) rotate(-4deg)}}
 .rib{position:relative;z-index:4;height:54px;margin:clamp(20px,3vw,36px) -5vw 0;transform:rotate(1.4deg);background:var(--lav);color:#fff;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
 .rib .run{display:flex;align-items:center;height:100%;width:max-content;animation:run 34s linear infinite reverse}
@@ -135,7 +155,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
       <rect x="690" y="760" width="200" height="22" rx="10" fill="#d9a066"/>
       <circle cx="745" cy="746" r="22" fill="url(#mdr2)"/><circle cx="790" cy="740" r="26" fill="url(#mdr2)"/><circle cx="836" cy="748" r="20" fill="url(#mdr2)"/><path d="M788 715c6-12 18-12 22-6-8 2-14 6-18 10z" fill="#3f8a4a"/>
     </svg>
-    <span class="dog-say">Гав! Что тут вкусного?</span>
+    <span class="dog-say">Гав! Что тут<br>вкусного?</span>
   </div>
 </div>
 <div class="rib" aria-hidden="true"><div class="run" id="rib"></div></div>
@@ -152,7 +172,7 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 .door.wide .paper .n{font-size:clamp(54px,7vw,90px)}
 .src{color:var(--lav);font-weight:800}
 .status{margin:-8px 0 22px;padding:14px 18px;background:#ffe27a;color:#161616;font-weight:800;border-radius:14px;max-width:44em}
-.bn{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#7b5cd6;color:#fff;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:99px}.door.locked .bn{background:#9aaba3}.hl{background:#ffe27a;display:inline;padding:2px 6px;font-weight:800}
+.bn{margin-bottom:4px;background:#7b5cd6;color:#fff;font-weight:900;font-size:10px;line-height:1.2;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:99px}.door.locked .bn{background:#9aaba3}.hl{background:#ffe27a;display:inline;padding:2px 6px;font-weight:800}
 @media(max-width:440px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .door{position:relative;aspect-ratio:.92;border:0;padding:0;background:none;color:#161616}
 .under{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;text-align:left;box-shadow:0 8px 14px -10px rgba(0,0,0,.4)}
@@ -160,7 +180,9 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 .under b{font-size:12px;font-weight:800;text-transform:uppercase;line-height:1.2}
 .paper{position:absolute;inset:0;background:var(--c);transform-origin:50% 0;transform:rotate(var(--r));transition:transform .7s cubic-bezier(.3,1.4,.4,1);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 12px 18px -12px rgba(0,0,0,.5)}
 .paper .n{font-weight:900;font-size:clamp(46px,6vw,74px);line-height:.9}
-.paper small{font-family:Forum,Georgia,serif;font-size:17px}
+.paper small{font-family:Forum,Georgia,serif;font-size:17px;line-height:1.3}
+@media(min-width:901px) and (max-width:1240px){.door:not(.wide) .paper{padding-top:14px}.door.bonus:not(.wide) .paper .lk{display:none}}
+.door.bonus .paper{padding-top:14px}.door.bonus:not(.wide) .paper .n{font-size:clamp(32px,4vw,56px)}.door.bonus .lk{width:15px;height:15px;margin-top:2px}
 .mg{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15),0 4px 6px -2px rgba(0,0,0,.4);z-index:3}
 .mg::after{content:"";position:absolute;left:7px;top:6px;width:8px;height:6px;border-radius:50%;background:rgba(255,255,255,.7)}
 .door>.mg{left:50%;top:-14px;margin-left:-15px}
@@ -186,15 +208,17 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
  .under{padding:6px;justify-content:center;align-items:center}
  .under svg{width:56%;margin:0}
  .under b{display:none}
- .bn{top:12px;font-size:8px;padding:2px 6px}
- .door.wide .bn{position:static;transform:none;font-size:10px}
- .door.locked .lk{width:13px;height:13px;margin-top:2px}
+ .bn{font-size:8px;padding:2px 6px;margin-bottom:1px}.door.bonus .paper{padding-top:8px}.door.bonus:not(.wide) .paper .n{font-size:20px}.door.bonus:not(.wide) .lk{display:none}
+ .door.wide .bn{margin:0;font-size:10px}
+ .door.locked .lk{width:12px;height:12px;margin-top:1px}
+ .door:not(.wide) .paper{padding-top:10px}
  .door.wide .under{flex-direction:row;gap:10px}.door.wide .under svg{width:34px}.door.wide .under b{display:block;font-size:12px}
  .status{font-size:13px;padding:10px 12px;margin:0 0 14px}
 }
+@media(max-width:350px){.door:not(.wide) .paper .n{font-size:21px}.door:not(.wide) .lk{display:none}}
 </style>
 <main class="band cal"><div class="wrap">
-  <h2>Дверца с записками</h2><p class="hint">С 15 по 29 декабря — 15 записок с заданиями, по одной в день. 30 и 31 декабря — бонусы для тех, кто дошёл до конца. Пропустила день — ничего страшного, записка тебя дождётся.</p>
+  <h2>Дверца с записками</h2><p class="hint">С 15 по 29 декабря — 15 записок с заданиями, по одной в день. 30 и 31 декабря — бонусы для тех, кто дошёл до конца. Пропустила день — ничего страшного, записка дождётся тебя до 6 января.</p>
   <p class="status" id="status" hidden></p>
   <div class="door-wrap"><div class="grid" id="grid"></div></div>
 </div></main>
@@ -202,13 +226,15 @@ button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);o
 <style>
 footer .made{display:block;margin-top:14px;font-size:13px;letter-spacing:.02em}footer .made a{color:var(--lav);font-weight:800;text-decoration:none}
 footer{text-align:center;padding:10px 16px 50px;color:var(--mute);font-size:14px}footer p{max-width:36em;margin:0 auto 10px;color:var(--ink)}
-#ov{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:12px;background:rgba(22,22,22,.5);backdrop-filter:blur(3px)}
+#ov{position:fixed;inset:0;z-index:55;display:none;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(22,22,22,.5);backdrop-filter:blur(3px)}
 #ov.on{display:grid;animation:fade .3s both}@keyframes fade{from{opacity:0}}
-#modal{position:relative;width:min(540px,100%);max-height:calc(100vh - 24px);overflow-y:auto;color:#161616;background:#fff;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:hang .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0}
+#modal:focus{outline:none}
+#modal{position:relative;width:min(540px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;color:#161616;background:#fff;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:hang .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0}
 @keyframes hang{from{opacity:0;transform:rotate(-14deg) translateY(-40px)}}
-.m-top{position:relative;height:40px;background:var(--yel)}
-.m-top::after{content:"";position:absolute;left:50%;top:-6px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--lav);box-shadow:inset -5px -5px 0 rgba(0,0,0,.18),0 6px 8px -3px rgba(0,0,0,.4)}
-.m-body{padding:20px 24px 24px}
+.m-top{position:relative;flex:none;height:52px;background:var(--yel)}
+.m-top::after{content:"";position:absolute;left:50%;top:9px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--lav);box-shadow:inset -5px -5px 0 rgba(0,0,0,.18),0 6px 8px -3px rgba(0,0,0,.4)}
+.m-body{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:20px 24px 12px}
+.m-foot{flex:none;padding:12px 24px 16px;border-top:1px solid #f0e6e9;background:#fff}
 .m-body>*{animation:up .5s both}.m-body>*:nth-child(2){animation-delay:.1s}.m-body>*:nth-child(3){animation-delay:.18s}.m-body>*:nth-child(n+4){animation-delay:.26s}
 .m-day{font-style:italic;font-weight:300;text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:#6b5a5f}
 .m-body h3{font-size:clamp(22px,4.4vw,30px);margin:6px 0 14px}
@@ -219,17 +245,16 @@ footer{text-align:center;padding:10px 16px 50px;color:var(--mute);font-size:14px
 .big{font-weight:900;font-size:64px;line-height:1;color:var(--lav)}
 .code{display:flex;gap:8px;margin:8px 0}.code span{flex:1;border:2px dashed var(--lav);padding:12px;font-weight:800;user-select:all;background:#fff}
 .note{font-size:13px;color:#6b5a5f;margin:0 0 6px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:14px;padding:0 18px;background:#161616;color:#fff;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em;text-decoration:none}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;line-height:1.2;border:0;border-radius:14px;padding:0 18px;background:#161616;color:#fff;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em;text-decoration:none}
 .btn:hover,.btn.alt{background:var(--lav)}
-.acts{display:grid;margin:14px 0}
 .dogsay{display:flex;align-items:flex-end;gap:10px}.dogsay img{width:56px}
 .dogsay span{background:var(--yel);padding:8px 14px;margin-bottom:22px;font-weight:800;font-size:14px;border-radius:14px 14px 14px 4px}
-.m-body{}@media(max-width:600px){.m-day{padding-right:48px}.quote{font-size:20px}.m-body{padding:14px 18px 18px!important}.m-body h3{font-size:22px!important}.txt{font-size:15px}.msg{font-size:14px}.msg img{width:38px!important;height:38px!important}}
-.x{position:absolute;right:10px;top:50px;width:44px;height:44px;border-radius:50%;border:0;background:#161616;color:#fff;font-size:24px;line-height:1;z-index:2}
+@media(max-width:600px){.m-foot{padding:10px 18px 14px}.m-day{font-size:12px!important}.quote{font-size:20px}.m-body{padding:14px 18px 10px!important}.m-body h3{font-size:22px!important}.txt{font-size:15px}.msg{font-size:14px}.msg img{width:38px!important;height:38px!important}}
+.x{position:absolute;right:6px;top:4px;width:44px;height:44px;border-radius:50%;border:0;background:#161616;color:#fff;font-size:24px;line-height:1;z-index:2}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
 </style>
 <footer><p>Если тебе сейчас очень тяжело, не оставайся с этим одна. Напиши Диане или обратись к специалисту рядом с тобой.</p>Диана · психолог по расстройствам пищевого поведения · @dia_polkovnikova<span class="made">Создано <a href="https://instagram.com/chatbotessa" target="_blank" rel="noopener">@chatbotessa</a></span></footer>
-<div id="ov"><div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"><button class="x" id="mClose" aria-label="Закрыть">×</button><div class="m-top"></div><div class="m-body" id="mBody"></div></div></div>
+<div id="ov"><div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"><button class="x" id="mClose" aria-label="Закрыть">×</button><div class="m-top"></div><div class="m-body" id="mBody"></div><div class="m-foot" id="mFoot"></div></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <script>
@@ -241,7 +266,7 @@ const ICONS = {breath:'M14 32c8-14 28-14 36 0M8 44c12-10 36-10 48 0', scale:'M10
 var V = {key:'dia-v6', snow:'rgba(255,255,255,.9)', colors:['#7b5cd6','#ff7aa2','#ffe27a','#161616','#bfe6d6','#ffffff'], round:.6, delay:560,
   progress: p => { document.getElementById('preNum').textContent = Math.round(p); },
   door: (g, i, ok, was) => {
-    const st = !ok ? 'locked' : was ? 'open' : 'ready', wide = i === GIFTS.length - 1 ? ' wide' : '';
+    const st = !ok ? 'locked' : was ? 'open' : 'ready', wide = i === GIFTS.length - 1 ? ' bonus wide' : i >= 15 ? ' bonus' : '';
     const d = fmt(dateOf(i));
     return `<button class="door ${st}${wide}" style="--i:${i};--c:${PAP[i%5]};--r:${ROT[i%15]}deg" data-i="${i}" ${ok ? '' : 'aria-disabled="true"'} aria-label="${i >= 15 ? 'Бонус' : 'Записка ' + (i+1)}: ${!ok ? 'откроется ' + d : was ? g.title : 'открыть'}">
     ${ok ? `<span class="under"><svg viewBox="0 0 64 64" fill="none" stroke="#7b5cd6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[g.ic]}"/></svg><b>${g.title}</b></span>` : ''}
@@ -322,8 +347,8 @@ function show(i){
     <h3 id="mTitle">${g.title}</h3>
     <div class="msg"><img src="img/face.webp" alt="">${MSG[i]}</div>
     <div class="txt">${g.body}</div>${sale}
-    <div class="acts">${a(g.cta || 'Написать Диане')}</div>
     <div class="dogsay"><img src="img/dog.webp" alt=""><span>${DOG[i]}</span></div>`;
+  $('#mFoot').innerHTML = a(g.cta || 'Написать Диане');
   const c = $('#copy');
   if (c) c.onclick = () => navigator.clipboard.writeText(g.code).then(() => c.textContent = 'Скопировано', () => {
     const r = document.createRange(); r.selectNodeContents($('#code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = 'Выделено';
@@ -333,7 +358,8 @@ function show(i){
   const ov = $('#ov'), m = $('#modal');
   ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on');
   m.style.animation = 'none'; void m.offsetWidth; m.style.animation = '';
-  m.scrollTop = 0; m.focus({preventScroll:true});
+  document.body.style.paddingRight = (innerWidth - document.documentElement.clientWidth) + 'px'; document.documentElement.classList.add('lock');
+  $('#mBody').scrollTop = 0; m.focus({preventScroll:true});
   render();
   if (g.pct) setTimeout(() => burst(innerWidth/2, innerHeight*.3, 170), 250);
 }
@@ -346,7 +372,7 @@ $('#grid').addEventListener('click', e => {
   b.classList.add('pop'); burst(r.left + r.width/2, r.top + r.height/2, 80);
   setTimeout(() => show(i), V.delay || 420);
 });
-const close = () => { $('#ov').classList.remove('on'); const d = last != null && document.querySelector(`.door[data-i="${last}"]`); if (d) d.focus({preventScroll:true}); };
+const close = () => { $('#ov').classList.remove('on'); document.documentElement.classList.remove('lock'); document.body.style.paddingRight = ''; const d = last != null && document.querySelector(`.door[data-i="${last}"]`); if (d) d.focus({preventScroll:true}); };
 $('#mClose').onclick = close;
 $('#ov').addEventListener('click', e => { if (e.target.id === 'ov') close(); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ov').classList.contains('on')) close(); });
@@ -358,19 +384,37 @@ render();
 } }
 
 /* прелоадер */
-let p = 0;
-const SAY = [[0,'Гав! Собираю подарки…'],[22,'Нюхаю мандарины…'],[45,'Прячу сюрпризы в окошки…'],[70,'Почти готово!'],[96,'Ура! Заходи!']];
-const tick = setInterval(() => {
-  p = Math.min(100, p + 2 + Math.random() * 4);
+const SAY = [[0,'Гав! Собираю подарки…'],[22,'Нюхаю мандарины…'],[45,'Прячу сюрпризы в окошки…'],[70,'Почти готово!'],[94,'Ура! Заходи!']];
+const root = document.documentElement, says = SAY.map(x => { const e = document.createElement('span'); e.textContent = x[1]; $('#pSay').append(e); return e; });
+const place = p => {
+  const tip = 10 + p * .8;                            // хвостик облачка не доходит до скруглённых углов
   V.progress(p);
-  const dw = $('#pDogW');
-  if (dw) {
-    dw.style.left = p + '%'; dw.style.setProperty('--p', p); $('#pFill').style.width = p + '%';
-    const m = SAY.filter(x => p >= x[0]).pop()[1], sy = $('#pSay');
-    if (sy.textContent !== m) { sy.textContent = m; sy.classList.remove('pp'); void sy.offsetWidth; sy.classList.add('pp'); }
-  }
-  if (p >= 100) { clearInterval(tick); setTimeout(() => { $('#pre').classList.add('hide'); document.body.classList.add('go'); setTimeout(() => $('#grid').classList.add('settled'), 2000); }, 700); }
-}, 90);
+  $('#pFill').style.transform = `translateX(${p - 100}%)`;
+  $('#pDogW').style.transform = `translateX(${p}%)`;
+  $('#pSay').style.transform = `translateX(${-tip}%)`;
+  $('#pTip').style.transform = `translateX(${tip}%)`;
+  let n = 0; SAY.forEach((x, k) => { if (p >= x[0]) n = k; });
+  says.forEach((e, k) => e.classList.toggle('on', k === n));
+};
+const enter = () => {
+  root.classList.remove('loading'); $('#pre').classList.add('hide'); document.body.classList.add('go'); snowGo();
+  setTimeout(() => $('#grid').classList.add('settled'), 2000);
+};
+const load = () => {
+  const DUR = 3400; let t = 0, prev = performance.now();
+  $('#pre').classList.add('on');
+  const frame = now => {
+    t = Math.min(DUR, t + Math.min(50, Math.max(0, now - prev))); prev = now;   // после подвисания идём дальше, а не прыгаем
+    const k = t / DUR; place(100 * (k - Math.sin(2 * Math.PI * k) / (4 * Math.PI)));
+    if (t < DUR) requestAnimationFrame(frame); else setTimeout(enter, 600);
+  };
+  requestAnimationFrame(frame);
+};
+let snowGo = () => {};
+place(0);
+/* ждём шрифты и собачку, чтобы текст не менялся на ходу, но не дольше 1,5 секунды */
+const fonts = document.fonts ? ['800 13px', '900 18px', 'italic 300 16px'].map(f => document.fonts.load(f + ' Montserrat', 'Гав 0%')) : [];
+Promise.race([Promise.allSettled([...fonts, $('#pDogW img').decode()]), new Promise(ok => setTimeout(ok, 1500))]).then(load);
 
 /* снег */
 if (V.snow) {
@@ -384,7 +428,7 @@ if (V.snow) {
       cx.beginPath(); cx.arc((f.x * innerWidth + Math.sin(f.w) * 12) * devicePixelRatio, f.y * H, f.r * devicePixelRatio, 0, 7); cx.fill(); }
     if (!still) requestAnimationFrame(snow);
   };
-  snow();
+  snowGo = snow;
 }
 
 /* конфетти */
