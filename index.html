@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адвент-календарь Дианы</title>
+<meta name="claude:search" content="Новогодний адвент-календарь психолога по расстройствам пищевого поведения на 15 дней с 15 по 29 декабря и два бонуса 30 и 31 декабря, в виде кухни с открытым холодильником. Каждый день под магнитом на дверце открывается записка с заданием о бережном отношении к еде и телу, в конце — подарок со скидкой на уроки. Мультяшная героиня и фиолетовый французский бульдог, мятный холодильник, розовая кухня, бегущая лента с фразами поддержки.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый и ироничный: холодильник больше не про запреты, а про записки с заботой
+   IDEA: дверца ретро-холодильника — магниты, записки, полароид, пёс сверху
+   PICTURE: мятный холодильник с полароидом Дианы и записками, на нём сидит пёс
+   COLOUR and TYPE: розовая кухня #ffe4ea, мята #bfe6d6, лиловый #7b5cd6, жёлтый #ffe27a, чернила #161616; Montserrat 900 + Forum + 300 italic
+   LAYOUT: заголовок слева, холодильник справа, лента, дверца с 15 записками, окно-список */
+:root{color-scheme:light dark;--bg:light-dark(#ffe4ea,#1d1418);--ink:light-dark(#161616,#f6eef0);--mute:light-dark(#6b5a5f,#b9a8ad);--mint:light-dark(#bfe6d6,#2c4a40);--mint2:light-dark(#a6d8c4,#24403a);--lav:#7b5cd6;--pink:#ff7aa2;--yel:#ffe27a;--paper:light-dark(#fffdf9,#241c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;overflow-x:hidden;max-width:100%}
+html{-webkit-text-size-adjust:100%}body{position:relative}
+header,main,footer{overflow-x:hidden;overflow-x:clip;max-width:100vw}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:.98;text-transform:uppercase;text-wrap:balance;margin:0}
+.serif{font-family:Forum,Georgia,serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#pre{position:fixed;inset:0;z-index:80;background:#bfe6d6;color:#161616;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#pre.hide{opacity:0;visibility:hidden}
+#pre .in{display:grid;justify-items:center;gap:14px;text-align:center}
+#pre .mags{display:flex;gap:10px}#pre .mags i{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset -4px -4px 0 rgba(0,0,0,.15);transform:scale(0);transition:transform .3s cubic-bezier(.2,.9,.3,1.5)}
+#pre .mags i.on{transform:scale(1)}
+#pre b{font-weight:900;text-transform:uppercase;font-size:18px}#pre small{font-style:italic;font-weight:300}
+</style>
+<div id="pre" role="status" aria-live="polite" style="--trk:rgba(0,0,0,.1);--fil:#7b5cd6;--bub:#ffe27a;--bubt:#161616"><div class="in"><style>
+.dl{position:relative;width:min(440px,84vw);margin:8px auto 6px;padding-top:146px}
+.dl-track{position:relative;height:12px;border-radius:12px;background:var(--trk)}
+.dl-track>i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;background:var(--fil);transition:width .12s linear}
+.dl-dog{position:absolute;bottom:6px;left:0;width:0;transition:left .12s linear}
+.dl-dog img{position:absolute;bottom:0;left:-30px;width:60px;height:auto;animation:walk .32s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes walk{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+.dl-say{position:absolute;bottom:112px;left:0;transform:translateX(calc(var(--p,0)*-1%));white-space:nowrap;background:var(--bub);color:var(--bubt);font:800 13px/1.2 Montserrat,sans-serif;padding:7px 12px;border-radius:14px;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.dl-say::after{content:"";position:absolute;left:calc(var(--p,0)*1%);bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--bub)}
+.dl-say.pp{animation:sayp .4s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes sayp{from{opacity:0;scale:.5}}
+.dl-paws{position:absolute;left:0;right:0;top:-2px;height:16px;display:flex;justify-content:space-around;pointer-events:none;opacity:.35}
+@media(max-width:420px){.dl-say{font-size:12px}}
+</style>
+<div class="dl" aria-hidden="true"><div class="dl-track"><i id="pFill"></i><div class="dl-dog" id="pDogW"><div class="dl-say" id="pSay">Гав! Собираю подарки…</div><img src="img/dog.webp" alt=""></div></div></div>
+<b>Вешаем записки</b><small><span id="preNum">0</span>%</small></div></div>
+<canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3"></canvas>
+
+<style>
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.who{font-style:italic;font-weight:300;text-transform:uppercase;letter-spacing:.06em}
+.hg h1{font-size:clamp(40px,6vw,82px);margin:12px 0 10px}
+.hg h1 span{display:inline-block;background:var(--lav);color:#fff;padding:0 .12em}
+.hg .serif{font-size:clamp(24px,3vw,36px);text-transform:uppercase;color:var(--lav);line-height:1}
+.hg p{max-width:30em;font-size:17px;margin:16px 0 0}
+.copy{padding-bottom:clamp(10px,6vw,90px)}
+.go .copy>*{animation:up .8s both}.go .copy>*:nth-child(2){animation-delay:.1s}.go .copy>*:nth-child(3){animation-delay:.2s}.go .copy>*:nth-child(4){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.scene{position:relative;justify-self:center;width:min(560px,100%);aspect-ratio:1;container-type:inline-size}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.back{z-index:0}.front{z-index:2}
+.stand{position:absolute;left:2%;top:10.9%;width:52%;aspect-ratio:.73;overflow:hidden;z-index:1}
+.stand img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 74%,transparent 80%);mask-image:linear-gradient(#000 74%,transparent 80%)}
+.door3d{transform-origin:780px 400px;transform-box:view-box}
+.go .door3d{animation:doorOpen 1.4s cubic-bezier(.3,1.3,.4,1) .3s both}
+@keyframes doorOpen{from{transform:scaleX(-1.9)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.6}}
+.spark{animation:spk 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spk{0%,100%{transform:scale(.4);opacity:0}50%{transform:scale(1);opacity:1}}
+.go .stand{animation:rise .9s cubic-bezier(.2,.9,.3,1.15) .5s both}@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.dog-say{position:absolute;left:46%;top:36%;z-index:3;background:var(--yel);color:#161616;font-weight:800;font-size:max(10px,2.4cqi);padding:.45em .8em;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 8px 14px -8px rgba(0,0,0,.4)}
+.go .dog-say{animation:pop 2.5s ease 1.6s both}@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-4deg)}12%{opacity:1;transform:scale(1.08) rotate(-4deg)}20%{transform:scale(1) rotate(-4deg)}}
+.rib{position:relative;z-index:4;height:54px;margin:clamp(20px,3vw,36px) -5vw 0;transform:rotate(1.4deg);background:var(--lav);color:#fff;overflow:hidden;box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.rib .run{display:flex;align-items:center;height:100%;width:max-content;animation:run 34s linear infinite reverse}
+.rib span{flex:none;padding:0 22px;font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}.rib span:nth-child(even){color:var(--yel)}
+@keyframes run{to{transform:translateX(-50%)}}
+@media(max-width:820px){.hg{grid-template-columns:1fr}.scene{width:min(440px,100%)}.copy{padding-bottom:0}}
+@media(max-width:600px){header.band{padding-top:22px}.hg{gap:6px}.hg h1{font-size:34px;margin:8px 0 6px}.hg .serif{font-size:19px}.hg p{font-size:14.5px;margin-top:10px;line-height:1.45}.who{font-size:12px}.scene{width:min(280px,72%)}.rib{height:42px;margin:10px 0 0;transform:none}.rib span{font-size:12px;padding:0 14px}}
+</style>
+<header class="band" style="padding-bottom:0"><div class="wrap hg">
+  <div class="copy">
+    <div class="who">Диана · психолог по РПП</div>
+    <h1>15 записок <span>заботы</span></h1>
+    <div class="serif">на дверце твоего холодильника</div>
+    <p>Холодильник больше не про запреты и «нельзя». С 15 по 29 декабря каждый день под новым магнитом появляется записка: маленькое задание о бережном отношении к еде и телу. А 30 и 31 декабря — два бонуса для тех, кто дошёл до конца.</p>
+  </div>
+  <div class="scene">
+    <svg class="back" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs>
+        <radialGradient id="lt" cx=".55" cy=".45" r=".6"><stop offset="0" stop-color="#fff6d6"/><stop offset="1" stop-color="#fff6d6" stop-opacity="0"/></radialGradient>
+        <linearGradient id="in" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fffdf3"/><stop offset="1" stop-color="#f3ead2"/></linearGradient>
+        <radialGradient id="mdr" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e8790f"/></radialGradient>
+      </defs>
+      <circle class="glow" cx="570" cy="420" r="430" fill="url(#lt)"/>
+      <rect x="350" y="40" width="430" height="760" rx="40" fill="var(--mint2)"/>
+      <rect x="372" y="62" width="386" height="716" rx="26" fill="url(#in)"/>
+      <rect x="372" y="62" width="386" height="716" rx="26" fill="none" stroke="#e5dcc0" stroke-width="6"/>
+      <g fill="#dfeff8" opacity=".9"><rect x="384" y="250" width="362" height="10" rx="5"/><rect x="384" y="430" width="362" height="10" rx="5"/><rect x="384" y="600" width="362" height="10" rx="5"/></g>
+      <!-- верхняя полка: торт -->
+      <path d="M560 248v-70c0-14 100-14 100 0v70z" fill="#ffd0dc"/><ellipse cx="610" cy="178" rx="50" ry="14" fill="#fff"/><path d="M560 186c10 18 18 2 26 16s16-6 24 8 18-4 24 8 12-8 26-6" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="610" cy="160" r="12" fill="#d6304f"/>
+      <rect x="680" y="160" width="40" height="88" rx="10" fill="#c9b6f2"/><rect x="684" y="150" width="32" height="18" rx="4" fill="#7b5cd6"/>
+      <!-- средняя: миска мандаринов и банка -->
+      <path d="M560 380h150a75 50 0 0 1-150 0z" fill="#7b5cd6"/><g><circle cx="590" cy="372" r="24" fill="url(#mdr)"/><circle cx="635" cy="364" r="26" fill="url(#mdr)"/><circle cx="680" cy="372" r="24" fill="url(#mdr)"/><path d="M633 340c6-12 18-12 22-6-8 2-14 6-18 10z" fill="#3f8a4a"/></g>
+      <rect x="470" y="352" width="56" height="78" rx="12" fill="#ff7aa2" opacity=".85"/><rect x="466" y="344" width="64" height="16" rx="5" fill="#fff"/>
+      <!-- нижняя: салат и ягоды -->
+      <ellipse cx="640" cy="580" rx="80" ry="22" fill="#fff"/><path d="M560 578a80 40 0 0 0 160 0z" fill="#bfe6d6"/><g fill="#5aa96a"><circle cx="610" cy="568" r="14"/><circle cx="640" cy="562" r="16"/><circle cx="672" cy="570" r="13"/></g><circle cx="628" cy="560" r="6" fill="#d6304f"/><circle cx="656" cy="566" r="6" fill="#d6304f"/>
+      <!-- открытая дверца -->
+      <g class="door3d">
+        <path d="M780 40l170 60v650l-170 50z" fill="var(--mint)"/>
+        <path d="M780 40l170 60v650l-170 50z" fill="none" stroke="var(--mint2)" stroke-width="6"/>
+        <path d="M810 70l-6 0M790 230l150 30M790 420l150 20M790 600l150 10" stroke="var(--mint2)" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+        <g transform="translate(818 130) skewY(18)"><rect width="104" height="86" fill="#ffe27a"/><circle cx="52" cy="0" r="12" fill="#7b5cd6"/><text x="10" y="38" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#161616">обнять</text><text x="10" y="58" font-family="Montserrat,sans-serif" font-weight="800" font-size="15" fill="#161616">себя ♡</text></g>
+        <g transform="translate(822 300) skewY(18)"><rect width="100" height="80" fill="#fff"/><circle cx="50" cy="0" r="12" fill="#ff7aa2"/><text x="10" y="36" font-family="Montserrat,sans-serif" font-weight="800" font-size="14" fill="#161616">еда —</text><text x="10" y="56" font-family="Montserrat,sans-serif" font-weight="800" font-size="14" fill="#161616">забота</text></g>
+        <g transform="translate(826 470) skewY(18)"><rect width="92" height="74" fill="#ffd0dc"/><circle cx="46" cy="0" r="12" fill="#161616"/><text x="10" y="44" font-family="Montserrat,sans-serif" font-weight="900" font-size="26" fill="#7b5cd6">2027</text></g>
+      </g>
+      <g fill="#fff"><path class="spark" style="animation-delay:.2s" d="M470 120l6 16 16 6-16 6-6 16-6-16-16-6 16-6z"/><path class="spark" style="animation-delay:1.1s" d="M730 300l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#ffe27a"/><path class="spark" style="animation-delay:1.7s" d="M420 520l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/></g>
+    </svg>
+    <div class="stand"><img src="img/full.webp" alt="Мультяшная Диана у открытого холодильника, рядом на столешнице сидит её пёс"></div>
+    <svg class="front" viewBox="0 0 1000 1000" aria-hidden="true">
+      <defs><linearGradient id="ct" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e3ea"/></linearGradient><radialGradient id="mdr2" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#e8790f"/></radialGradient></defs>
+      <rect x="-30" y="780" width="1060" height="34" rx="6" fill="url(#ct)"/>
+      <rect x="-30" y="814" width="1060" height="186" fill="var(--lav)"/>
+      <g stroke="rgba(255,255,255,.35)" stroke-width="6"><path d="M240 830v170M500 830v170M760 830v170"/></g>
+      <g fill="#fff" opacity=".9"><rect x="100" y="880" width="80" height="12" rx="6"/><rect x="360" y="880" width="80" height="12" rx="6"/><rect x="620" y="880" width="80" height="12" rx="6"/><rect x="860" y="880" width="80" height="12" rx="6"/></g>
+      <ellipse cx="790" cy="782" rx="120" ry="12" fill="rgba(0,0,0,.1)"/>
+      <rect x="690" y="760" width="200" height="22" rx="10" fill="#d9a066"/>
+      <circle cx="745" cy="746" r="22" fill="url(#mdr2)"/><circle cx="790" cy="740" r="26" fill="url(#mdr2)"/><circle cx="836" cy="748" r="20" fill="url(#mdr2)"/><path d="M788 715c6-12 18-12 22-6-8 2-14 6-18 10z" fill="#3f8a4a"/>
+    </svg>
+    <span class="dog-say">Гав! Что тут вкусного?</span>
+  </div>
+</div>
+<div class="rib" aria-hidden="true"><div class="run" id="rib"></div></div>
+</header>
+
+<style>
+.cal h2{font-size:clamp(28px,4vw,46px)}.cal .hint{color:var(--mute);margin:8px 0 26px}
+.door-wrap{background:var(--mint);border-radius:40px;padding:clamp(30px,4vw,50px) clamp(16px,3vw,40px);box-shadow:inset -18px 0 0 var(--mint2),0 30px 50px -30px rgba(0,0,0,.45)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:40px clamp(12px,2vw,26px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.door.wide{grid-column:span 2;aspect-ratio:1.95}
+.door.locked{cursor:default}.door.locked .paper{background:light-dark(#eef3f0,#2b3a35);color:light-dark(#8a9a93,#8fa39a);animation:none}
+.door.locked .paper .n{opacity:.55}.door.locked .lk{width:20px;height:20px;margin-top:4px;opacity:.6}
+.door.wide .paper .n{font-size:clamp(54px,7vw,90px)}
+.src{color:var(--lav);font-weight:800}
+.status{margin:-8px 0 22px;padding:14px 18px;background:#ffe27a;color:#161616;font-weight:800;border-radius:14px;max-width:44em}
+.bn{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#7b5cd6;color:#fff;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:99px}.door.locked .bn{background:#9aaba3}.hl{background:#ffe27a;display:inline;padding:2px 6px;font-weight:800}
+@media(max-width:440px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.door{position:relative;aspect-ratio:.92;border:0;padding:0;background:none;color:#161616}
+.under{position:absolute;inset:0;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;text-align:left;box-shadow:0 8px 14px -10px rgba(0,0,0,.4)}
+.under svg{width:38%;height:auto;margin-bottom:auto;margin-top:22%}
+.under b{font-size:12px;font-weight:800;text-transform:uppercase;line-height:1.2}
+.paper{position:absolute;inset:0;background:var(--c);transform-origin:50% 0;transform:rotate(var(--r));transition:transform .7s cubic-bezier(.3,1.4,.4,1);display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 12px 18px -12px rgba(0,0,0,.5)}
+.paper .n{font-weight:900;font-size:clamp(46px,6vw,74px);line-height:.9}
+.paper small{font-family:Forum,Georgia,serif;font-size:17px}
+.door>.mg{left:50%;top:-14px;margin-left:-15px}
+.door.ready:hover .paper{transform:translateY(-4px)}
+.door.open .paper,.door.pop .paper{transform:rotate(var(--r)) scaleY(.1)}
+.door.open .paper>*,.door.pop .paper>*{opacity:0;transition:opacity .2s}
+.door.ready>.mg{animation:mgp 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}
+@keyframes mgp{0%,80%,100%{transform:scale(1)}88%{transform:scale(1.18)}}
+@keyframes sway{0%,75%,100%{transform:rotate(var(--r))}85%{transform:rotate(calc(var(--r) - 6deg))}93%{transform:rotate(calc(var(--r) + 3deg))}}
+.go .door{animation:up .6s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:calc(var(--i)*55ms)}
+.go .grid.settled .door{animation:none}
+@media(max-width:600px){
+ .cal{padding-top:22px}
+ .cal h2{font-size:24px;margin-bottom:14px}.cal .hint{display:none}
+ .door-wrap{border-radius:22px;padding:22px 12px 14px;box-shadow:inset -8px 0 0 var(--mint2),0 20px 30px -20px rgba(0,0,0,.4)}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 8px}
+ .door{aspect-ratio:1}
+ .door.wide{grid-column:1/-1;aspect-ratio:auto;height:64px}
+ .paper .n,.door.wide .paper .n{font-size:26px}
+ .paper small{font-size:10.5px;line-height:1.1;margin-top:2px}
+ .door.wide .paper{flex-direction:row;gap:10px}
+ .door>.mg{width:18px;height:18px;top:-9px;margin-left:-9px}.door>.mg::after{left:4px;top:3px;width:5px;height:4px}
+ .under{padding:6px;justify-content:center;align-items:center}
+ .under svg{width:56%;margin:0}
+ .under b{display:none}
+ .bn{top:3px;font-size:8px;padding:2px 6px}
+ .door.wide .bn{position:static;transform:none;font-size:10px}
+ .door.locked .lk{width:13px;height:13px;margin-top:2px}
+ .door.wide .under{flex-direction:row;gap:10px}.door.wide .under svg{width:34px}.door.wide .under b{display:block;font-size:12px}
+ .status{font-size:13px;padding:10px 12px;margin:0 0 14px}
+}
+</style>
+<main class="band cal"><div class="wrap">
+  <h2>Дверца с записками</h2><p class="hint">С 15 по 29 декабря — 15 записок с заданиями, по одной в день. 30 и 31 декабря — бонусы для тех, кто дошёл до конца. Пропустила день — ничего страшного, записка тебя дождётся.</p>
+  <p class="status" id="status" hidden></p>
+  <div class="door-wrap"><div class="grid" id="grid"></div></div>
+</div></main>
+
+<style>
+footer .made{display:block;margin-top:14px;font-size:13px;letter-spacing:.02em}footer .made a{color:var(--lav);font-weight:800;text-decoration:none}
+footer{text-align:center;padding:10px 16px 50px;color:var(--mute);font-size:14px}footer p{max-width:36em;margin:0 auto 10px;color:var(--ink)}
+#ov{position:fixed;inset:0;z-index:55;display:none;place-items:center;padding:12px;background:rgba(22,22,22,.5);backdrop-filter:blur(3px)}
+#ov.on{display:grid;animation:fade .3s both}@keyframes fade{from{opacity:0}}
+#modal{position:relative;width:min(540px,100%);max-height:calc(100vh - 24px);overflow-y:auto;color:#161616;background:#fff;border-radius:18px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:hang .5s cubic-bezier(.2,.9,.3,1.1) both;transform-origin:50% 0}
+@keyframes hang{from{opacity:0;transform:rotate(-14deg) translateY(-40px)}}
+.m-top{position:relative;height:40px;background:var(--yel)}
+.m-top::after{content:"";position:absolute;left:50%;top:-6px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--lav);box-shadow:inset -5px -5px 0 rgba(0,0,0,.18),0 6px 8px -3px rgba(0,0,0,.4)}
+.m-body{padding:20px 24px 24px}
+.m-body>*{animation:up .5s both}.m-body>*:nth-child(2){animation-delay:.1s}.m-body>*:nth-child(3){animation-delay:.18s}.m-body>*:nth-child(n+4){animation-delay:.26s}
+.m-day{font-style:italic;font-weight:300;text-transform:uppercase;font-size:13px;letter-spacing:.05em;color:#6b5a5f}
+.m-body h3{font-size:clamp(22px,4.4vw,30px);margin:6px 0 14px}
+.msg{display:flex;gap:12px;align-items:center;background:#ffe6ec;border-radius:14px;padding:10px 14px;margin:0 0 16px;font-weight:600;line-height:1.35}
+.msg img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 10%;background:#efe8ff;flex:none}
+.txt{line-height:1.6}.txt p,.txt ul{margin:0 0 12px}.txt ul{padding-left:20px}
+.quote{font-family:Forum,Georgia,serif;font-size:24px;line-height:1.2!important;color:var(--lav)}
+.big{font-weight:900;font-size:64px;line-height:1;color:var(--lav)}
+.code{display:flex;gap:8px;margin:8px 0}.code span{flex:1;border:2px dashed var(--lav);padding:12px;font-weight:800;user-select:all;background:#fff}
+.note{font-size:13px;color:#6b5a5f;margin:0 0 6px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:14px;padding:0 18px;background:#161616;color:#fff;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.04em;text-decoration:none}
+.btn:hover,.btn.alt{background:var(--lav)}
+.acts{display:grid;margin:14px 0}
+.dogsay{display:flex;align-items:flex-end;gap:10px}.dogsay img{width:56px}
+.dogsay span{background:var(--yel);padding:8px 14px;margin-bottom:22px;font-weight:800;font-size:14px;border-radius:14px 14px 14px 4px}
+.m-body{}@media(max-width:600px){.m-day{padding-right:48px}.quote{font-size:20px}.m-body{padding:14px 18px 18px!important}.m-body h3{font-size:22px!important}.txt{font-size:15px}.msg{font-size:14px}.msg img{width:38px!important;height:38px!important}}
+.x{position:absolute;right:10px;top:50px;width:44px;height:44px;border-radius:50%;border:0;background:#161616;color:#fff;font-size:24px;line-height:1;z-index:2}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+</style>
+<footer><p>Если тебе сейчас очень тяжело, не оставайся с этим одна. Напиши Диане или обратись к специалисту рядом с тобой.</p>Диана · психолог по расстройствам пищевого поведения · @dia_polkovnikova<span class="made">Создано <a href="https://instagram.com/chatbotessa" target="_blank" rel="noopener">@chatbotessa</a></span></footer>
+<div id="ov"><div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1"><button class="x" id="mClose" aria-label="Закрыть">×</button><div class="m-top"></div><div class="m-body" id="mBody"></div></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+const PAP = ['#ffe27a','#ffd0dc','#ffffff','#d9ccff','#ffc8a8'];
+const MAG = ['#7b5cd6','#161616','#ff7aa2','#ffe27a','#7b5cd6'];
+const ROT = Array(15).fill(0);
+const ICONS = {breath:'M14 32c8-14 28-14 36 0M8 44c12-10 36-10 48 0', scale:'M10 44h44M32 44V18M18 28l14-8 14 8', heart:'M32 54C10 40 6 26 14 18c6-6 14-3 18 4 4-7 12-10 18-4 8 8 4 22-18 36z', pen:'M14 50l26-26 6 6-26 26h-6zM36 20l8 8', table:'M8 28h48M14 28v22M50 28v22M22 18h20', orange:'M32 14a18 18 0 1 0 .1 0zM32 14c3-6 10-8 14-6', phone:'M20 6h24a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4zM28 50h8M22 18l20 20M42 18L22 38', moon:'M46 42A20 20 0 1 1 26 12a15 15 0 0 0 20 30z', chat:'M8 14h48v26H24l-10 10V40H8z', leaf:'M12 52c0-24 14-36 40-36 0 22-12 36-40 36zM12 52l20-20', spark:'M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z', cup:'M12 22h30v20a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10zM42 28h6a6 6 0 0 1 0 12h-6', star:'M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z', hands:'M8 38c8-18 16-18 24-8 8-10 16-10 24 8L32 54z', gift:'M10 24h44v10H10zM14 34v18h36V34M32 24v28M32 24c-6-12-18-12-18-4s12 4 18 4c6 0 18 4 18-4s-12-8-18 4'};
+var V = {key:'dia-v6', snow:'rgba(255,255,255,.9)', colors:['#7b5cd6','#ff7aa2','#ffe27a','#161616','#bfe6d6','#ffffff'], round:.6, delay:560,
+  progress: p => { document.getElementById('preNum').textContent = Math.round(p); },
+  door: (g, i, ok, was) => {
+    const st = !ok ? 'locked' : was ? 'open' : 'ready', wide = i === GIFTS.length - 1 ? ' wide' : '';
+    const d = fmt(dateOf(i));
+    return `<button class="door ${st}${wide}" style="--i:${i};--c:${PAP[i%5]};--r:${ROT[i%15]}deg" data-i="${i}" ${ok ? '' : 'aria-disabled="true"'} aria-label="${i >= 15 ? 'Бонус' : 'Записка ' + (i+1)}: ${!ok ? 'откроется ' + d : was ? g.title : 'открыть'}">
+    ${ok ? `<span class="under"><svg viewBox="0 0 64 64" fill="none" stroke="#7b5cd6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[g.ic]}"/></svg><b>${g.title}</b></span>` : ''}
+    <span class="paper">${i >= 15 ? '<span class="bn">бонус</span>' : ''}<span class="n">${i >= 15 ? '★' : i+1}</span><small>${d}</small>${ok ? '' : '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}</span>
+    <span class="mg" style="--c:${MAG[i%5]}"></span></button>`;
+  }};
+const W = ['Еда — не враг','забота о себе','без чувства вины','ты не одна','15 записок + 2 бонуса','с наступающим'];
+document.getElementById('rib').innerHTML = Array(4).fill(W).flat().map(t => `<span>${t} ✦</span>`).join('');
+/* ===== НАСТРОЙКИ ===== */
+const START = new Date(2026, 11, 15);                // день 1 = 15 декабря
+const END = new Date(2027, 0, 6);                    // последний день работы календаря (6 января 2027)
+const LINK = 'https://t.me/dia_polkovnikova';  // кнопки «Написать» и «Записаться»
+const LESSONS = 'https://t.me/dianapolkovnikova_bot?start=dl-1797277327410'; // ссылка на уроки со скидкой (дни 30 и 31)
+const preview = location.hash === '#preview';         // добавьте #preview к ссылке, чтобы открыть все записки сразу
+const KIND = {task:'Задание дня', gift:'Бонус · подарок', card:'Бонус · практика и открытка', pause:'Пауза'};
+const GIFTS = [
+ {k:'task', ic:'scale', title:'Уберём весы', body:`<p>Спрячь напольные весы и измерительную ленту до середины января. Не нужно худеть к празднику и взвешиваться, особенно 1 января.</p><p>Отпусти контроль и позволь себе просто жить.</p>`},
+ {k:'task', ic:'phone', title:'Почистим ленту', body:`<p>Отпишись от контента про похудение, ограничения и подсчёт калорий.</p><p>В твоей ленте должно быть то, что поддерживает, а не то, что возвращает к РПП.</p>`},
+ {k:'task', ic:'chat', title:'Сменим тему', body:`<p>Не обсуждай похудение с друзьями и близкими. Если разговор начался, переведи тему или просто не включайся.</p>`},
+ {k:'task', ic:'heart', title:'Нет «плохой» еды', body:`<p>Не делим еду на «полезную для похудения» и «вредную для фигуры». Такого деления не существует.</p><p>Чем меньше запретов, тем меньше тянет переедать. Поэтому разреши себе есть всю еду, особенно любимую.</p>`},
+ {k:'task', ic:'orange', title:'Без калорий и счёта', body:`<p>Убери кухонные весы и не считай калории. Ешь разнообразно и обязательно добавляй то, что приносит удовольствие.</p><p>У тебя и так много предпраздничных дел, этот пункт можно не контролировать.</p>`},
+ {k:'task', ic:'leaf', title:'Движение для радости', body:`<p>Выбери активность, которая тебе нравится. Гуляй ради настроения и впечатлений, а не ради шагов.</p><p>Не нужно сжигать калории ни до праздников, ни после.</p>`},
+ {k:'task', ic:'spark', title:'Образ на праздник', body:`<p>Продумай наряд, в котором тебе удобно и красиво.</p><p>Не покупай платье на размер меньше и не надевай утягивающее бельё: оно будет сковывать.</p>`},
+ {k:'task', ic:'table', title:'Праздничный стол', body:`<p>Не убирай со стола любимое. Какие салаты ты хочешь в новогоднюю ночь? Какое горячее? Может быть, десерт из детства, как готовила мама или бабушка?</p><p>Не нужно делать «ПП-меню» без майонеза и сладкого. Такой стол не будет праздничным, и удовольствия от него не будет.</p>`},
+ {k:'task', ic:'pen', title:'Страшилки про вес', body:`<p>Каждый год нас пугают: «за праздники будет сильный набор веса». В реальности всё спокойнее. Исследователи наблюдали за почти 3000 взрослыми из США, Германии и Японии. Через 10 дней после Рождества их вес изменился совсем немного, меньше чем на килограмм.</p><p>Вес меняется и без праздников: от воды, соли, сна и объёма еды. Это нормальная работа тела, а не повод для тревоги.</p><p>Заметь, кто тебя пугает. Часто это те, кто после праздников будет продавать «похудательные» услуги.</p><p><a class="src" href="https://www.nejm.org/doi/full/10.1056/NEJMc1602012" target="_blank" rel="noopener">Ссылка на исследование →</a></p>`},
+ {k:'task', ic:'cup', title:'Право на отдых', body:`<p>Если в какие-то праздничные дни нет сил на активность, не заставляй себя. Ты не робот.</p><p>Тебе и твоему телу нужен отдых, и ты его заслуживаешь.</p>`},
+ {k:'task', ic:'chat', title:'Если комментируют', body:`<p>Если кто-то негативно прокомментировал твою тарелку или внешность, не расстраивайся. Скажи прямо, что тебе неприятно. Иногда люди правда не понимают, что так делать не стоит.</p><p class="quote">«Мне неприятно, когда ты говоришь, чтобы я не брала добавку».</p>`},
+ {k:'task', ic:'hands', title:'Если не слышат', body:`<p>Если близкие не понимают, можно не объяснять. Выбери один из вариантов:</p><ul><li>не отвечать;</li><li>сказать фразу, после которой разговор не продолжится, например: «Мне неинтересно это обсуждать».</li></ul>`},
+ {k:'task', ic:'star', title:'Без «с 1 января худею»', body:`<p>Не планируй «31-го можно всё, а с 1 января диета».</p><p>Такая установка часто приводит к сильному компульсивному перееданию 31-го. Тело в стрессе, оно будто запасает еду, потому что завтра снова будет «нельзя».</p>`},
+ {k:'task', ic:'heart', title:'Переедание — не катастрофа', body:`<p>Даже если случится переедание, за один вечер поправиться нельзя.</p><p><b>Факт:</b> чтобы набрать 2 кг жира, нужно переесть на 18 000 калорий, а это 9 кг оливье.</p><p>Поэтому ешь спокойно и без вины.</p>`},
+ {k:'task', ic:'moon', title:'Режим сна', body:`<p>После праздников постарайся вернуться к привычному режиму сна.</p><p>Он помогает вернуться и к привычному режиму питания, избежав перееданий.</p>`},
+ {k:'gift', ic:'gift', title:'Подарок', pct:30, body:`<p>Ты прошла почти весь календарь. Это уже забота о себе, а не «подготовка к празднику».</p><p>Если хочешь продолжить, у меня для тебя подарок: скидка −30% на уроки в записи:</p><ul><li>«Три шага к здоровому пищевому поведению»;</li><li>«Стоп эмоциональным перееданиям»;</li><li>«Восстановление менструального цикла».</li></ul><p>Скидка действует до 6 января. Никакой спешки: смотреть можно в своём темпе, хоть после праздников.</p>`, cta:'Выбрать урок', url:LESSONS},
+ {k:'card', ic:'star', title:'С Новым годом!', body:`<p>Сегодня обычный день по еде. Завтрак и обед остаются на месте. Регулярные приёмы пищи помогают вечером чувствовать себя спокойнее за праздничным столом.</p><p>А вечером просто наслаждайся моментом. Ешь то, что любишь, и не ищи правильности.</p><p class="quote">С Новым годом! Увидимся в 2027.</p><p class="hl">Скидка 30% на уроки действует до 6 января 💛</p>`, cta:'Уроки со скидкой 30%', url:LESSONS}
+];
+const MSG = [
+ 'Привет! Впереди 15 дней заботы о себе и два бонуса в конце. Одна записка в день — и никаких «надо».',
+ 'Сегодня наводим порядок не в холодильнике, а в телефоне.',
+ 'Маленький шаг для спокойных разговоров за столом.',
+ 'Вся еда — просто еда. Давай с этим поживём.',
+ 'Отложим калькулятор. Праздники — не время для счёта.',
+ 'Двигаемся ради радости, а не ради цифр.',
+ 'Ты заслуживаешь чувствовать себя удобно и красиво.',
+ 'Любимые блюда — часть праздника. Пусть они будут на столе.',
+ 'Сегодня немного фактов — чтобы стало спокойнее.',
+ 'Отдых — это тоже забота о себе.',
+ 'Твои границы важны, даже за праздничным столом.',
+ 'Иногда лучший ответ — не объяснять.',
+ 'Никаких «с понедельника» и «с 1 января».',
+ 'Один вечер ничего не решает. Выдыхаем.',
+ 'Сон — тихий помощник спокойного питания.',
+ 'Ты дошла до конца! Это твой первый бонус.',
+ 'Второй бонус — в последний день года. Спасибо, что была с нами!'
+];
+const DOG = ['Гав! Начинаем?', 'Я листаю только котиков… шучу, собачек!', 'Гав! Давай лучше про мандарины.', 'Для меня вся еда хорошая. Особенно сыр!', 'Я тоже не считаю. Я просто ем.', 'Гулять — моё любимое!', 'Мне идёт всё. И тебе тоже.', 'Оливье! Можно мне ложечку?', 'Гав! Не бойся, я рядом.', 'Плед — мой любимый.', 'Я за границы. Особенно за свою миску.', 'Гав. И точка.', 'Я на диетах не сижу. Я сижу на диване.', 'Вдох… выдох… гав!', 'Спокойной ночи, хвостик к хвостику.', 'Это от меня лапой!', 'С Новым годом! Гав-гав!'];
+
+const $ = s => document.querySelector(s);
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem(V.key) || '[]'); } catch(e) {}
+const save = () => { try { localStorage.setItem(V.key, JSON.stringify(opened)); } catch(e) {} };
+const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+const dateOf = i => new Date(START.getFullYear(), START.getMonth(), START.getDate() + i);
+const fmt = d => d.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+const ended = () => today() > END;
+const avail = i => preview || (today() >= dateOf(i) && !ended());
+const plural = (n, f) => f[(n%10==1&&n%100!=11)?0:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?1:2];
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function render(){ $('#grid').innerHTML = GIFTS.map((g, i) => V.door(g, i, avail(i), opened.includes(i))).join(''); }
+
+function show(i){
+  const g = GIFTS[i];
+  const t = today(), ny = new Date(t.getFullYear() + (t.getMonth() === 0 && t.getDate() < 2 ? 0 : 1), 0, 1);
+  const left = Math.round((ny - t) / 864e5);
+  const a = (txt, cls = '') => `<a class="btn ${cls}" href="${g.url || LINK}" target="_blank" rel="noopener">${txt}</a>`;
+  const sale = g.pct ? `<div class="big">−${g.pct}%</div><p class="note">Скидка уже действует по кнопке ниже, промокод не нужен.</p>` : '';
+  $('#mBody').innerHTML = `
+    <div class="m-day">${fmt(dateOf(i))} · ${KIND[g.k]} · до Нового года ${left} ${plural(left,['день','дня','дней'])}</div>
+    <h3 id="mTitle">${g.title}</h3>
+    <div class="msg"><img src="img/face.webp" alt="">${MSG[i]}</div>
+    <div class="txt">${g.body}</div>${sale}
+    <div class="acts">${a(g.cta || 'Написать Диане')}</div>
+    <div class="dogsay"><img src="img/dog.webp" alt=""><span>${DOG[i]}</span></div>`;
+  const c = $('#copy');
+  if (c) c.onclick = () => navigator.clipboard.writeText(g.code).then(() => c.textContent = 'Скопировано', () => {
+    const r = document.createRange(); r.selectNodeContents($('#code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = 'Выделено';
+  });
+  if (V.head) V.head(g, i);
+  if (!opened.includes(i)) { opened.push(i); save(); }
+  const ov = $('#ov'), m = $('#modal');
+  ov.classList.remove('on'); void ov.offsetWidth; ov.classList.add('on');
+  m.style.animation = 'none'; void m.offsetWidth; m.style.animation = '';
+  m.scrollTop = 0; m.focus({preventScroll:true});
+  render();
+  if (g.pct) setTimeout(() => burst(innerWidth/2, innerHeight*.3, 170), 250);
+}
+
+let last = null;
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('.door'); if (!b) return;
+  const i = +b.dataset.i; if (!avail(i)) return;
+  last = i; const r = b.getBoundingClientRect();
+  b.classList.add('pop'); burst(r.left + r.width/2, r.top + r.height/2, 80);
+  setTimeout(() => show(i), V.delay || 420);
+});
+const close = () => { $('#ov').classList.remove('on'); const d = last != null && document.querySelector(`.door[data-i="${last}"]`); if (d) d.focus({preventScroll:true}); };
+$('#mClose').onclick = close;
+$('#ov').addEventListener('click', e => { if (e.target.id === 'ov') close(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#ov').classList.contains('on')) close(); });
+
+render();
+{ const st = $('#status'); if (st && !preview) {
+  if (today() < START) { st.textContent = 'Календарь откроется 15 декабря. Первая записка уже ждёт тебя под магнитом!'; st.hidden = false; }
+  else if (ended()) { st.textContent = 'Календарь завершён 6 января. Спасибо, что была с нами! Если хочешь продолжить — напиши Диане.'; st.hidden = false; }
+} }
+
+/* прелоадер */
+let p = 0;
+const SAY = [[0,'Гав! Собираю подарки…'],[22,'Нюхаю мандарины…'],[45,'Прячу сюрпризы в окошки…'],[70,'Почти готово!'],[96,'Ура! Заходи!']];
+const tick = setInterval(() => {
+  p = Math.min(100, p + 2 + Math.random() * 4);
+  V.progress(p);
+  const dw = $('#pDogW');
+  if (dw) {
+    dw.style.left = p + '%'; dw.style.setProperty('--p', p); $('#pFill').style.width = p + '%';
+    const m = SAY.filter(x => p >= x[0]).pop()[1], sy = $('#pSay');
+    if (sy.textContent !== m) { sy.textContent = m; sy.classList.remove('pp'); void sy.offsetWidth; sy.classList.add('pp'); }
+  }
+  if (p >= 100) { clearInterval(tick); setTimeout(() => { $('#pre').classList.add('hide'); document.body.classList.add('go'); setTimeout(() => $('#grid').classList.add('settled'), 2000); }, 700); }
+}, 90);
+
+/* снег */
+if (V.snow) {
+  const cv = $('#snow'), cx = cv.getContext('2d'); let W, H; const fl = [];
+  const size = () => { W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio; };
+  size(); addEventListener('resize', size);
+  for (let k = 0; k < (innerWidth < 600 ? 35 : 70); k++) fl.push({x:Math.random(), y:Math.random(), r:Math.random()*2+1, s:Math.random()*.4+.2, w:Math.random()*6});
+  const snow = () => {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = V.snow;
+    for (const f of fl) { f.y += f.s / innerHeight * 2; f.w += .01; if (f.y > 1) { f.y = -.02; f.x = Math.random(); }
+      cx.beginPath(); cx.arc((f.x * innerWidth + Math.sin(f.w) * 12) * devicePixelRatio, f.y * H, f.r * devicePixelRatio, 0, 7); cx.fill(); }
+    if (!still) requestAnimationFrame(snow);
+  };
+  snow();
+}
+
+/* конфетти */
+const fx = $('#fx'), fc = fx.getContext('2d'); let parts = [], running = false;
+const fsize = () => { fx.width = innerWidth * devicePixelRatio; fx.height = innerHeight * devicePixelRatio; };
+fsize(); addEventListener('resize', fsize);
+function burst(x, y, n){
+  if (still) return;
+  for (let k = 0; k < n; k++) { const an = Math.random() * Math.PI * 2, s = 4 + Math.random() * 9;
+    parts.push({x, y, vx:Math.cos(an)*s, vy:Math.sin(an)*s - 6, r:Math.random()*3, vr:(Math.random()-.5)*.4, w:5+Math.random()*7, h:3+Math.random()*5, c:V.colors[k % V.colors.length], life:0, round:Math.random() < (V.round || .3)}); }
+  if (!running) { running = true; requestAnimationFrame(step); }
+}
+function step(){
+  const d = devicePixelRatio; fc.clearRect(0, 0, fx.width, fx.height);
+  parts = parts.filter(q => q.y < innerHeight + 40 && q.life < 220);
+  for (const q of parts) {
+    q.vy += .32; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.r += q.vr; q.life++;
+    fc.save(); fc.translate(q.x*d, q.y*d); fc.rotate(q.r); fc.fillStyle = q.c; fc.globalAlpha = Math.min(1, (220 - q.life) / 40);
+    if (q.round) { fc.beginPath(); fc.arc(0, 0, q.h*d/1.5, 0, 7); fc.fill(); } else fc.fillRect(-q.w*d/2, -q.h*d/2, q.w*d, q.h*d*Math.abs(Math.cos(q.r*2)) + d);
+    fc.restore();
+  }
+  if (parts.length) requestAnimationFrame(step); else { running = false; fc.clearRect(0, 0, fx.width, fx.height); }
+}
+
+}
+</script>
+</body>
+</html>
